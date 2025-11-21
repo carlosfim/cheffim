@@ -1,0 +1,78 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+
+@model Cheffim.Models.Produto;
+
+@{
+    ViewData["Title"] = @Localizer["TituloIncluirProduto"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+
+    <form id="form-editar-produto" asp-action="Incluir" method="post">
+        <div class="form-group">
+            <label asp-for="Nome">@Localizer["LabelCampoNomeProduto"]</label>
+            <input asp-for="Nome" class="form-control" />
+            <span asp-validation-for="Nome" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Categoria">@Localizer["LabelCampoCategoriaProduto"]</label>
+            <input asp-for="Categoria" class="form-control" />
+            <span asp-validation-for="Categoria" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Marca">@Localizer["LabelCampoMarcaProduto"]</label>
+            <input asp-for="Marca" class="form-control" />
+            <span asp-validation-for="Marca" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="UnidadeCompra">@Localizer["LabelCampoUnidadeCompraProduto"]</label>
+            <input asp-for="UnidadeCompra" class="form-control" />
+            <span asp-validation-for="UnidadeCompra" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="UltimoPreco">@Localizer["LabelCampoPrecoProduto"]</label>
+            <input asp-for="UltimoPreco" class="form-control" />
+            <span asp-validation-for="UltimoPreco" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PrecoMedio">@Localizer["LabelCampoPrecoMedioProduto"]</label>
+            <input asp-for="PrecoMedio" class="form-control" />
+            <span asp-validation-for="PrecoMedio" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="UnidadeUtilizacao">@Localizer["LabelCampoUnidadeUtilizacaoProduto"]</label>
+            <input asp-for="UnidadeUtilizacao" class="form-control" />
+            <span asp-validation-for="UnidadeUtilizacao" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FatorConversao">@Localizer["LabelCampoFatorConversaoProduto"]</label>
+            <input asp-for="FatorConversao" class="form-control" />
+            <span asp-validation-for="FatorConversao" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DataUltimoFator">@Localizer["LabelCampoDataUltimoFatorProduto"]</label>
+            <input asp-for="DataUltimoFator" class="form-control" />
+            <span asp-validation-for="DataUltimoFator" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DataCadastro">@Localizer["LabelCampoDataCadastroProduto"]</label>
+            <input asp-for="DataCadastro" class="form-control" />
+            <span asp-validation-for="DataCadastro" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Observacoes">@Localizer["LabelCampoObservacoesProduto"]</label>
+            <textarea asp-for="Observacoes" class="form-control"></textarea>
+            <span asp-validation-for="Observacoes" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-primary">@Localizer["AcaoSalvar"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@Localizer["AcaoCancelar"]</a>
+        </div>
+    </form>
+</div>

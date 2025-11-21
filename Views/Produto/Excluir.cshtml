@@ -1,0 +1,27 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+@model Cheffim.Models.Produto;
+@{
+    ViewData["Title"] = Localizer["TituloExcluirProduto"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h5>@Localizer["MensagemConfirmacaoExclusao"]</h5>
+
+<dl class="row">
+    <dt class="col-sm-3">@Localizer["LabelCampoNomeProduto"]</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+    <dt class="col-sm-3">@Localizer["LabelCampoCategoriaProduto"]</dt>
+    <dd class="col-sm-9">@Model.Categoria</dd>
+    <!-- Adicione mais campos se quiser -->
+</dl>
+
+<form asp-action="ExcluirConfirmado" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">@Localizer["AcaoExcluir"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@Localizer["AcaoCancelar"]</a>
+</form>

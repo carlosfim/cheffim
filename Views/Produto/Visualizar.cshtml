@@ -1,0 +1,53 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+
+@model Cheffim.Models.Produto;
+
+@{
+    ViewData["Title"] = @Localizer["TituloDetalhesProduto"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">@Localizer["LabelCampoNomeProduto"]</dt>
+        <dd class="col-sm-9">@Model.Nome</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoCategoriaProduto"]</dt>
+        <dd class="col-sm-9">@Model.Categoria</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoMarcaProduto"]</dt>
+        <dd class="col-sm-9">@Model.Marca</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoUnidadeCompraProduto"]</dt>
+        <dd class="col-sm-9">@Model.UnidadeCompra</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoPrecoProduto"]</dt>
+        <dd class="col-sm-9">@Model.UltimoPreco.ToString("C")</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoPrecoMedioProduto"]</dt>
+        <dd class="col-sm-9">@Model.PrecoMedio.ToString("C")</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoUnidadeUtilizacaoProduto"]</dt>
+        <dd class="col-sm-9">@Model.UnidadeUtilizacao</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoFatorConversaoProduto"]</dt>
+        <dd class="col-sm-9">@Model.FatorConversao</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoDataUltimoFatorProduto"]</dt>
+        <dd class="col-sm-9">@Model.DataUltimoFator.ToString("d")</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoDataCadastroProduto"]</dt>
+        <dd class="col-sm-9">@Model.DataCadastro.ToString("d")</dd>
+
+        <dt class="col-sm-3">@Localizer["LabelCampoObservacoesProduto"]</dt>
+        <dd class="col-sm-9">@Model.Observacoes</dd>
+    </dl>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">@Localizer["AcaoVoltar"]</a>
+<a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">@Localizer["AcaoEditar"]</a>

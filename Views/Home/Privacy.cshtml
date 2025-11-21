@@ -1,0 +1,12 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+
+@{
+    ViewData["Title"] = @Localizer["TituloPrivacidade"];
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Use this page to detail your site's privacy policy.</p>

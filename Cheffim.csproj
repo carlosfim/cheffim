@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.13" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.13">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
+
+    <EmbeddedResource Include="Resources\ResourceStrings.resx" />
+
+    <EmbeddedResource Include="Resources\ResourceStrings.en-US.resx">
+      <LogicalName>Cheffim.Resources.ResourceStrings.en-US.resources</LogicalName>
+      <WithCulture>true</WithCulture>
+      <Culture>en-US</Culture>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Resources\ResourceStrings.es-ES.resx">
+      <LogicalName>Cheffim.Resources.ResourceStrings.es-ES.resources</LogicalName>
+      <WithCulture>true</WithCulture>
+      <Culture>es-ES</Culture>
+    </EmbeddedResource>
+
+
+
+    <EmbeddedResource Include="Resources\ResourceStrings.mg-MG.resx">
+      <LogicalName>Cheffim.Resources.ResourceStrings.mg-MG.resources</LogicalName>
+      <WithCulture>true</WithCulture>
+      <Culture>mg-MG</Culture>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Resources\ResourceStrings.pt-BR-x-GA.resx">
+      <LogicalName>Cheffim.Resources.ResourceStrings.pt-BR-x-GA.resources</LogicalName>
+      <WithCulture>true</WithCulture>
+      <Culture>pt-BR-x-GA</Culture>
+    </EmbeddedResource>
+
+    <EmbeddedResource Include="Resources\ResourceStrings.pt-BR-x-BA.resx">
+      <LogicalName>Cheffim.Resources.ResourceStrings.pt-BR-x-BA.resources</LogicalName>
+      <WithCulture>true</WithCulture>
+      <Culture>pt-BR-x-BA</Culture>
+    </EmbeddedResource>
+
+  </ItemGroup>
+
+</Project>

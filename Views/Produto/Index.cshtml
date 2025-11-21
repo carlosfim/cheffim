@@ -1,0 +1,46 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+
+@model IEnumerable<Cheffim.Models.Produto>
+@{
+    ViewData["Title"] = @Localizer["TituloProdutos"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<a asp-action="Incluir" class="btn btn-success mb-3">@Localizer["AcaoIncluirProduto"]</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Localizer["LabelCampoNomeProduto"]</th>
+            <th>@Localizer["LabelCampoCategoriaProduto"]</th>
+            <th>@Localizer["LabelCampoMarcaProduto"]</th>
+            <th>@Localizer["LabelCampoUnidadeCompraProduto"]</th>
+            <th>@Localizer["LabelCampoPrecoProduto"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var produto in Model)
+        {
+            <tr>
+                <td>@produto.Nome</td>
+                <td>@produto.Categoria</td>
+                <td>@produto.Marca</td>
+                <td>@produto.UnidadeCompra</td>
+                <td>@produto.UltimoPreco.ToString("C")</td>
+                <td>
+                    <a asp-action="Visualizar" asp-route-id="@produto.Id">@Localizer["AcaoDetalhes"]</a> |
+                    <a asp-action="Editar" asp-route-id="@produto.Id">@Localizer["AcaoEditar"]</a> |
+                    <a asp-action="Excluir" asp-route-id="@produto.Id">@Localizer["AcaoExcluir"]</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <p>Culture: @System.Globalization.CultureInfo.CurrentCulture.Name</p>
+    <p>UICulture: @System.Globalization.CultureInfo.CurrentUICulture.Name</p>
+</table>

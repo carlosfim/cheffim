@@ -1,0 +1,30 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizerFactory Factory
+@{
+    var Localizer = Factory.Create("ResourceStrings", "Cheffim");
+}
+
+@model Cheffim.Models.PreferenciaUsuario
+
+@{
+    ViewData["Title"] = @Localizer["TituloPreferencias"];
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Salvar" method="post">
+    <div class="form-group">
+        <label for="Idioma">@Localizer["LabelCampoIdioma"]:</label>
+        <select asp-for="Idioma" class="form-control" id="Idioma">
+            <option value="pt-BR">Português (pt-BR)</option>
+            <option value="en-US">Inglês (en-US)</option>
+            <option value="es-ES">Espanhol (es-ES)</option>
+            <option value="mg-MG">Mineirês (MG)</option>
+            <option value="pt-BR-x-GA">Gauchês (RS)</option>
+            <option value="pt-BR-x-BA">Baianês (BA)</option>
+        </select>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">@Localizer["AcaoSalvar"]</button>
+</form>
